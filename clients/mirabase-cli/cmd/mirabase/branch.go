@@ -55,6 +55,14 @@ func cmdBranch(ctx context.Context, args []string) error {
 		return nil
 	}
 	sub := args[0]
+	switch sub {
+	case "create", "list", "get", "rename", "extend",
+		"diff", "checkpoint", "checkpoints", "rollback",
+		"merge", "abandon":
+		// Valid subcommand.
+	default:
+		return fmt.Errorf("unknown branch subcommand %q\n%s", sub, branchUsage)
+	}
 	fs := flag.NewFlagSet("branch "+sub, flag.ExitOnError)
 	space := fs.String("space", envDefault("MIRABASE_SPACE"), "Space id, ext:<id> or default (env MIRABASE_SPACE)")
 	from := fs.String("from", "", "create: branch to start from (default main)")
