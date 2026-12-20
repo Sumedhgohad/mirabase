@@ -41,9 +41,7 @@ exec -T engine node dist/starter/main.js env)"` in a checkout sets both) and cre
 | `mirabase git save\|restore\|worktree` | Saves a Git repository into a Space and restores it |
 | `mirabase completion bash\|zsh\|fish` | Prints a shell completion script, for example `eval "$(mirabase completion bash)"` |
 | `mirabase version` | Prints the version |
-
-An unknown branch subcommand is reported explicitly, followed by the branch usage, before required Space configuration is checked.
-
+q
 `ls`, `cat` and `pull` read main and create no branch. `sync` and `mount` work on a branch, which they open unless
 you pass `--branch`; main changes only when you merge it (`mirabase branch merge`). The local directory is the root
 (`/`) of the Space: `<dir>/a/b.md` is `/a/b.md`. `mirabase help` prints the usage
